@@ -93,6 +93,7 @@ const CadenceTasks = (() => {
     const totalPages = Math.max(1, Math.ceil(tasks.length / PAGE_SIZE));
     state.progressPage = Math.min(state.progressPage, totalPages - 1);
     const pageTasks = tasks.slice(state.progressPage * PAGE_SIZE, state.progressPage * PAGE_SIZE + PAGE_SIZE);
+    const today = CadenceDB.todayKey();
 
     container.innerHTML = "";
 
@@ -105,7 +106,8 @@ const CadenceTasks = (() => {
         item.dataset.taskId = task.id;
 
         const tint = THUMB_TINTS[i % THUMB_TINTS.length];
-        const color = PRIORITY_COLOR[task.priority] || "var(--lime)";
+        const isOverdue = task.dueDate && task.dueDate < today && task.status !== "completed";
+        const color = isOverdue ? "var(--orange)" : (task.status === "in-progress" ? "var(--purple)" : "#38bdf8");
 
         item.innerHTML = `
           <div class="progress-thumb" style="background:${tint};">${iconFor(task.subject)}</div>
@@ -153,6 +155,7 @@ const CadenceTasks = (() => {
     if (!container) return;
 
     const tasks = getFilteredSortedTasks().slice(0, 9);
+    const today = CadenceDB.todayKey();
     container.innerHTML = "";
 
     if (tasks.length === 0) {
@@ -161,8 +164,10 @@ const CadenceTasks = (() => {
     }
 
     tasks.forEach(task => {
+      const isOverdue = task.dueDate && task.dueDate < today && task.status !== "completed";
       const card = document.createElement("article");
-      card.className = "priority-card" + (task.priority === "high" ? " is-accent" : "");
+      const accentClass = isOverdue ? " is-overdue-card" : (task.priority === "high" ? " is-accent" : "");
+      card.className = "priority-card" + accentClass;
       card.dataset.taskId = task.id;
       card.innerHTML = `
         <div class="priority-card-icon">${iconFor(task.subject)}</div>
@@ -229,12 +234,18 @@ const CadenceTasks = (() => {
     $("taskDeleteBtn").hidden = mode !== "edit";
     $("taskSaveBtn").textContent = mode === "edit" ? "Save changes" : "Add task";
 
+    const today = CadenceDB.todayKey();
+    let currentStatus = task ? task.status : "pending";
+    if (task && task.dueDate && task.dueDate < today && task.status !== "completed") {
+      currentStatus = "overdue";
+    }
+
     $("taskId").value = task ? task.id : "";
     $("taskTitle").value = task ? task.title : "";
     $("taskSubject").value = task ? task.subject : "";
     $("taskDueDate").value = task ? task.dueDate || "" : "";
     $("taskPriority").value = task ? task.priority : "medium";
-    $("taskStatus").value = task ? task.status : "pending";
+    $("taskStatus").value = currentStatus;
     $("taskDescription").value = task ? task.description || "" : "";
     $("taskTitleError").textContent = "";
 
@@ -261,15 +272,18 @@ const CadenceTasks = (() => {
       return;
     }
 
+    let statusVal = $("taskStatus").value;
+    if (statusVal === "overdue") statusVal = "in-progress";
+
     const payload = {
       title,
       subject: $("taskSubject").value.trim() || "General",
       dueDate: $("taskDueDate").value || null,
       priority: $("taskPriority").value,
-      status: $("taskStatus").value,
+      status: statusVal,
       description: $("taskDescription").value.trim(),
-      progress: $("taskStatus").value === "completed" ? 100
-        : $("taskStatus").value === "pending" ? 0
+      progress: statusVal === "completed" ? 100
+        : statusVal === "pending" ? 0
         : undefined
     };
     if (payload.progress === undefined) delete payload.progress;

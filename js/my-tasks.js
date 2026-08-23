@@ -38,8 +38,15 @@
     const today = CadenceDB.todayKey();
     if (task.status === "completed") return { text: "Completed", cls: "s-completed" };
     if (task.dueDate && task.dueDate < today) return { text: "Overdue", cls: "s-overdue" };
-    if (task.status === "in-progress") return { text: "In progress", cls: "" };
-    return { text: "Pending", cls: "" };
+    if (task.status === "in-progress") return { text: "In progress", cls: "s-in-progress" };
+    return { text: "Pending", cls: "s-pending" };
+  }
+
+  function getProgressFillColor(task, today) {
+    if (task.status === "completed") return "var(--lime)";
+    if (task.dueDate && task.dueDate < today && task.status !== "completed") return "var(--orange)";
+    if (task.status === "in-progress") return "var(--purple)";
+    return "#38bdf8"; // cyan for pending
   }
 
   /* ---------------- data + render ---------------- */
@@ -65,6 +72,7 @@
     const uid = userId();
     const total = uid ? CadenceDB.getTasks(uid).length : 0;
     const tasks = getFilteredSortedTasks();
+    const today = CadenceDB.todayKey();
 
     countEl.textContent = tasks.length === total
       ? `${total} task${total === 1 ? "" : "s"}`
@@ -81,6 +89,7 @@
 
     tasks.forEach(task => {
       const status = statusLabel(task);
+      const fillColor = getProgressFillColor(task, today);
       const row = document.createElement("tr");
       row.dataset.taskId = task.id;
       row.innerHTML = `
@@ -92,7 +101,7 @@
         <td><span class="priority-badge p-${task.priority}">${capitalize(task.priority)}</span></td>
         <td>${formatDue(task.dueDate, task.status)}</td>
         <td>
-          <span class="table-progress-track"><span class="table-progress-fill" style="width:${task.progress}%;"></span></span>
+          <span class="table-progress-track"><span class="table-progress-fill" style="width:${task.progress}%; background:${fillColor};"></span></span>
           <span class="table-progress-label">${task.progress}%</span>
         </td>
         <td><span class="status-badge ${status.cls}">${status.text}</span></td>
@@ -122,6 +131,7 @@
     if (updated) {
       if (window.CadenceUI) window.CadenceUI.showToast(updated.status === "completed" ? "Task marked complete." : "Task reopened.");
       renderTable();
+      document.dispatchEvent(new CustomEvent("cadence:tasksChanged"));
     }
   }
 
@@ -132,6 +142,7 @@
     CadenceDB.deleteTask(uid, taskId);
     if (window.CadenceUI) window.CadenceUI.showToast("Task deleted.");
     renderTable();
+    document.dispatchEvent(new CustomEvent("cadence:tasksChanged"));
   }
 
   /* ---------------- modal ---------------- */
@@ -145,12 +156,18 @@
     $("taskDeleteBtn").hidden = mode !== "edit";
     $("taskSaveBtn").textContent = mode === "edit" ? "Save changes" : "Add task";
 
+    const today = CadenceDB.todayKey();
+    let currentStatus = task ? task.status : "pending";
+    if (task && task.dueDate && task.dueDate < today && task.status !== "completed") {
+      currentStatus = "overdue";
+    }
+
     $("taskId").value = task ? task.id : "";
     $("taskTitle").value = task ? task.title : "";
     $("taskSubject").value = task ? task.subject : "";
     $("taskDueDate").value = task ? task.dueDate || "" : "";
     $("taskPriority").value = task ? task.priority : "medium";
-    $("taskStatus").value = task ? task.status : "pending";
+    $("taskStatus").value = currentStatus;
     $("taskDescription").value = task ? task.description || "" : "";
     $("taskTitleError").textContent = "";
 
@@ -177,7 +194,9 @@
       return;
     }
 
-    const status = $("taskStatus").value;
+    let status = $("taskStatus").value;
+    if (status === "overdue") status = "in-progress";
+
     const payload = {
       title,
       subject: $("taskSubject").value.trim() || "General",
@@ -199,12 +218,13 @@
 
     closeModal();
     renderTable();
+    document.dispatchEvent(new CustomEvent("cadence:tasksChanged"));
   }
 
   /* ---------------- wiring ---------------- */
 
   function wireControls() {
-    const searchInput = $("taskSearchInput");
+    const searchInput = $("globalSearchInput") || $("taskSearchInput");
     if (searchInput) searchInput.addEventListener("input", () => { state.search = searchInput.value; renderTable(); });
 
     const statusSelect = $("statusFilterSelect");

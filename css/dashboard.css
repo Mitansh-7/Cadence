@@ -1276,7 +1276,13 @@
 }
 
 .priority-card.is-accent {
-  background: linear-gradient(160deg, var(--purple) 0%, #6558e0 100%);
+  background: linear-gradient(160deg, var(--orange) 0%, #e85a2b 100%);
+  border-color: transparent;
+  color: #fff;
+}
+
+.priority-card.is-overdue-card {
+  background: linear-gradient(160deg, #ff4d4f 0%, var(--orange) 100%);
   border-color: transparent;
   color: #fff;
 }
@@ -1292,7 +1298,8 @@
   font-size: 16px;
 }
 
-.priority-card.is-accent .priority-card-icon {
+.priority-card.is-accent .priority-card-icon,
+.priority-card.is-overdue-card .priority-card-icon {
   background: rgba(255, 255, 255, 0.2);
 }
 
@@ -1308,8 +1315,9 @@
   margin-bottom: 14px;
 }
 
-.priority-card.is-accent .priority-card-meta {
-  color: rgba(255, 255, 255, 0.75);
+.priority-card.is-accent .priority-card-meta,
+.priority-card.is-overdue-card .priority-card-meta {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .priority-card-stats {
@@ -1320,8 +1328,9 @@
   padding-top: 12px;
 }
 
-.priority-card.is-accent .priority-card-stats {
-  border-top-color: rgba(255, 255, 255, 0.2);
+.priority-card.is-accent .priority-card-stats,
+.priority-card.is-overdue-card .priority-card-stats {
+  border-top-color: rgba(255, 255, 255, 0.25);
 }
 
 .priority-card-stats div span {
@@ -1330,8 +1339,9 @@
   margin-bottom: 3px;
 }
 
-.priority-card.is-accent .priority-card-stats div span {
-  color: rgba(255, 255, 255, 0.65);
+.priority-card.is-accent .priority-card-stats div span,
+.priority-card.is-overdue-card .priority-card-stats div span {
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .priority-card-stats div strong {
@@ -2313,6 +2323,16 @@ textarea.auth-input {
   color: var(--lime);
 }
 
+.status-badge.s-in-progress {
+  background: rgba(124, 111, 250, 0.15);
+  color: var(--purple);
+}
+
+.status-badge.s-pending {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
 .status-badge.s-overdue {
   background: rgba(255, 122, 69, 0.15);
   color: var(--orange);
@@ -2354,6 +2374,118 @@ textarea.auth-input {
   color: var(--text-muted);
   display: grid;
   place-items: center;
+}
+
+/* =========================================================
+   GLOBAL SEARCH DROPDOWN & RESULTS POPOVER
+   ========================================================= */
+
+.topbar-search {
+  position: relative;
+}
+
+.global-search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  min-width: 320px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  max-height: 380px;
+  overflow-y: auto;
+  z-index: 999;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.global-search-results[hidden],
+.global-search-results.is-hidden {
+  display: none !important;
+}
+
+.global-search-header {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 6px 10px 4px;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface-alt);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.search-result-item:hover {
+  border-color: var(--lime);
+  background: rgba(216, 243, 78, 0.05);
+}
+
+.search-result-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.search-result-icon {
+  font-size: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.search-result-info {
+  min-width: 0;
+}
+
+.search-result-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-result-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.search-result-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.global-search-empty {
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
 }
 
 .table-actions button:hover {

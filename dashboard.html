@@ -107,13 +107,6 @@
           <button class="topbar-icon-btn" id="sidebarToggle" aria-label="Toggle menu">
             <i data-lucide="menu"></i>
           </button>
-          <button class="topbar-icon-btn" aria-label="Settings">
-            <i data-lucide="settings"></i>
-          </button>
-          <button class="topbar-icon-btn" aria-label="Notifications">
-            <i data-lucide="bell"></i>
-            <span class="dot"></span>
-          </button>
           <a href="profile.html" class="topbar-avatar" aria-label="Your profile">
             <span class="topbar-avatar-fallback" id="topbarAvatarFallback">ST</span>
           </a>
@@ -401,13 +394,13 @@
           <div class="activity-bar-row">
             <div class="activity-bar-head"><span>In Progress</span><span id="activityProgressPct">0%</span></div>
             <div class="activity-bar-track">
-              <div class="activity-bar-fill c-orange" id="activityProgressBar" style="width:0%;"></div>
+              <div class="activity-bar-fill c-purple" id="activityProgressBar" style="width:0%;"></div>
             </div>
           </div>
           <div class="activity-bar-row">
             <div class="activity-bar-head"><span>Overdue</span><span id="activityOverduePct">0%</span></div>
             <div class="activity-bar-track">
-              <div class="activity-bar-fill c-purple" id="activityOverdueBar" style="width:0%;"></div>
+              <div class="activity-bar-fill c-orange" id="activityOverdueBar" style="width:0%;"></div>
             </div>
           </div>
         </div>
@@ -506,6 +499,7 @@
             <select id="taskStatus" class="auth-input">
               <option value="pending">Pending</option>
               <option value="in-progress" selected>In progress</option>
+              <option value="overdue">Overdue</option>
               <option value="completed">Completed</option>
             </select>
           </div>

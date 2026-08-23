@@ -176,6 +176,278 @@
     });
   }
 
+  /* ---------------- global task search & quick-edit modal ---------------- */
+
+  const SUBJECT_ICONS = {
+    "Mathematics": "📐", "English Literature": "📖", "Chemistry": "🧪", "History": "📜",
+    "Computer Science": "💻", "Biology": "🧬", "Personal": "🗂️", "General": "📘"
+  };
+
+  function escapeHTML(str) {
+    const div = document.createElement("div");
+    div.textContent = str || "";
+    return div.innerHTML;
+  }
+
+  function getStatusBadge(task) {
+    if (!window.CadenceDB) return { text: task.status, cls: "" };
+    const today = CadenceDB.todayKey();
+    if (task.status === "completed") return { text: "Completed", cls: "s-completed" };
+    if (task.dueDate && task.dueDate < today) return { text: "Overdue", cls: "s-overdue" };
+    if (task.status === "in-progress") return { text: "In progress", cls: "s-in-progress" };
+    return { text: "Pending", cls: "s-pending" };
+  }
+
+  function ensureTaskModal() {
+    if (document.getElementById("taskModalBackdrop")) return;
+    const modalHTML = `
+    <div class="modal-backdrop" id="taskModalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+        <div class="modal-head">
+          <h3 id="taskModalTitle">Task Details</h3>
+          <button class="icon-btn-ghost" style="background:var(--surface-alt);color:var(--text-secondary);" id="taskModalClose" aria-label="Close">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <form id="taskForm" novalidate>
+          <input type="hidden" id="taskId" />
+
+          <div class="modal-field">
+            <label for="taskTitle">Title</label>
+            <input type="text" id="taskTitle" class="auth-input" required />
+            <span id="taskTitleError" class="auth-field-error"></span>
+          </div>
+
+          <div class="modal-row">
+            <div class="modal-field">
+              <label for="taskSubject">Subject</label>
+              <input type="text" id="taskSubject" class="auth-input" />
+            </div>
+            <div class="modal-field">
+              <label for="taskDueDate">Due date</label>
+              <input type="date" id="taskDueDate" class="auth-input" />
+            </div>
+          </div>
+
+          <div class="modal-row">
+            <div class="modal-field">
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority" class="auth-input">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="taskStatus">Status</label>
+              <select id="taskStatus" class="auth-input">
+                <option value="pending">Pending</option>
+                <option value="in-progress" selected>In progress</option>
+                <option value="overdue">Overdue</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-field">
+            <label for="taskDescription">Notes (optional)</label>
+            <textarea id="taskDescription" class="auth-input" rows="3"></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" id="taskDeleteBtn">Delete task</button>
+            <button type="submit" class="btn btn-primary" id="taskSaveBtn">Save task</button>
+          </div>
+        </form>
+      </div>
+    </div>`;
+    document.body.insertAdjacentHTML("beforeend", modalHTML);
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons();
+    }
+  }
+
+  function openGlobalTaskModal(task) {
+    ensureTaskModal();
+    const backdrop = document.getElementById("taskModalBackdrop");
+    if (!backdrop) return;
+
+    const today = window.CadenceDB ? CadenceDB.todayKey() : "";
+    let currentStatus = task.status;
+    if (task.dueDate && today && task.dueDate < today && task.status !== "completed") {
+      currentStatus = "overdue";
+    }
+
+    document.getElementById("taskModalTitle").textContent = "Edit Task";
+    document.getElementById("taskId").value = task.id;
+    document.getElementById("taskTitle").value = task.title;
+    document.getElementById("taskSubject").value = task.subject || "";
+    document.getElementById("taskDueDate").value = task.dueDate || "";
+    document.getElementById("taskPriority").value = task.priority || "medium";
+    document.getElementById("taskStatus").value = currentStatus;
+    document.getElementById("taskDescription").value = task.description || "";
+    document.getElementById("taskTitleError").textContent = "";
+
+    const delBtn = document.getElementById("taskDeleteBtn");
+    if (delBtn) delBtn.hidden = false;
+
+    backdrop.hidden = false;
+
+    if (!backdrop.dataset.globalBound) {
+      backdrop.dataset.globalBound = "true";
+
+      const closeBtn = document.getElementById("taskModalClose");
+      if (closeBtn) closeBtn.addEventListener("click", () => backdrop.hidden = true);
+      backdrop.addEventListener("click", e => { if (e.target === backdrop) backdrop.hidden = true; });
+
+      const form = document.getElementById("taskForm");
+      if (form) {
+        form.addEventListener("submit", e => {
+          e.preventDefault();
+          const session = window.CadenceDB ? CadenceDB.getSession() : null;
+          if (!session) return;
+          const title = document.getElementById("taskTitle").value.trim();
+          if (!title) return;
+
+          let statusVal = document.getElementById("taskStatus").value;
+          if (statusVal === "overdue") statusVal = "in-progress";
+
+          const payload = {
+            title,
+            subject: document.getElementById("taskSubject").value.trim() || "General",
+            dueDate: document.getElementById("taskDueDate").value || null,
+            priority: document.getElementById("taskPriority").value,
+            status: statusVal,
+            description: document.getElementById("taskDescription").value.trim(),
+            progress: statusVal === "completed" ? 100 : statusVal === "pending" ? 0 : undefined
+          };
+          if (payload.progress === undefined) delete payload.progress;
+
+          const taskId = document.getElementById("taskId").value;
+          if (taskId) {
+            CadenceDB.updateTask(session.id, taskId, payload);
+          } else {
+            CadenceDB.addTask(session.id, payload);
+          }
+
+          backdrop.hidden = true;
+          showToast("Task saved successfully!");
+          document.dispatchEvent(new CustomEvent("cadence:tasksChanged"));
+        });
+      }
+
+      if (delBtn) {
+        delBtn.addEventListener("click", () => {
+          const taskId = document.getElementById("taskId").value;
+          const session = window.CadenceDB ? CadenceDB.getSession() : null;
+          if (taskId && session && window.confirm("Delete this task?")) {
+            CadenceDB.deleteTask(session.id, taskId);
+            backdrop.hidden = true;
+            showToast("Task deleted.");
+            document.dispatchEvent(new CustomEvent("cadence:tasksChanged"));
+          }
+        });
+      }
+    }
+  }
+
+  function initGlobalSearch() {
+    const searchWrap = document.querySelector(".topbar-search");
+    const input = document.getElementById("globalSearchInput") || (searchWrap ? searchWrap.querySelector("input") : null);
+    if (!searchWrap || !input) return;
+
+    input.removeAttribute("disabled");
+    input.placeholder = "Search tasks, subjects...";
+
+    let popover = searchWrap.querySelector(".global-search-results");
+    if (!popover) {
+      popover = document.createElement("div");
+      popover.className = "global-search-results is-hidden";
+      popover.hidden = true;
+      searchWrap.appendChild(popover);
+    }
+
+    function hidePopover() {
+      popover.hidden = true;
+      popover.classList.add("is-hidden");
+    }
+
+    function showPopover() {
+      popover.hidden = false;
+      popover.classList.remove("is-hidden");
+    }
+
+    function renderSearch(query) {
+      if (!window.CadenceDB) return;
+      const session = CadenceDB.getSession();
+      if (!session) return;
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        hidePopover();
+        return;
+      }
+
+      const tasks = CadenceDB.getTasks(session.id).filter(t => 
+        t.title.toLowerCase().includes(q) ||
+        (t.subject && t.subject.toLowerCase().includes(q)) ||
+        (t.description && t.description.toLowerCase().includes(q))
+      );
+
+      popover.innerHTML = "";
+      if (tasks.length === 0) {
+        popover.innerHTML = `<div class="global-search-empty">No tasks found matching "${escapeHTML(query)}"</div>`;
+      } else {
+        const header = document.createElement("div");
+        header.className = "global-search-header";
+        header.textContent = `Matching Tasks (${tasks.length})`;
+        popover.appendChild(header);
+
+        tasks.forEach(task => {
+          const icon = SUBJECT_ICONS[task.subject] || "📘";
+          const st = getStatusBadge(task);
+          const item = document.createElement("div");
+          item.className = "search-result-item";
+          item.innerHTML = `
+            <div class="search-result-left">
+              <div class="search-result-icon">${icon}</div>
+              <div class="search-result-info">
+                <div class="search-result-title">${escapeHTML(task.title)}</div>
+                <div class="search-result-sub">${escapeHTML(task.subject)} · Due ${task.dueDate || "No date"}</div>
+              </div>
+            </div>
+            <div class="search-result-right">
+              <span class="status-badge ${st.cls}">${st.text}</span>
+            </div>
+          `;
+          item.addEventListener("click", e => {
+            e.stopPropagation();
+            hidePopover();
+            input.value = "";
+            input.blur();
+            openGlobalTaskModal(task);
+          });
+          popover.appendChild(item);
+        });
+      }
+      showPopover();
+    }
+
+    input.addEventListener("input", e => renderSearch(e.target.value));
+    input.addEventListener("focus", e => { if (e.target.value.trim()) renderSearch(e.target.value); });
+    input.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        hidePopover();
+        input.blur();
+      }
+    });
+
+    document.addEventListener("click", e => {
+      if (!searchWrap.contains(e.target)) {
+        hidePopover();
+      }
+    });
+  }
+
   /* ---------------- init ---------------- */
   function init() {
     initFooterYear();
@@ -185,6 +457,7 @@
     initFlashToast();
     initTopbarAvatar();
     initThemeToggle();
+    initGlobalSearch();
     initIcons();
   }
 
@@ -194,5 +467,5 @@
     init();
   }
 
-  window.CadenceUI = { showToast };
+  window.CadenceUI = { showToast, openGlobalTaskModal };
 })();

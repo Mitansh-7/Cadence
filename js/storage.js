@@ -208,6 +208,8 @@ const CadenceDB = (() => {
 
   function addTask(userId, task) {
     const tasks = getTasks(userId);
+    const status = task.status || "pending";
+    const isComplete = status === "completed";
     const newTask = {
       id: generateId("task"),
       title: task.title.trim(),
@@ -215,10 +217,10 @@ const CadenceDB = (() => {
       description: task.description || "",
       priority: task.priority || "medium", // low | medium | high
       dueDate: task.dueDate || null, // "YYYY-MM-DD"
-      status: task.status || "pending", // pending | in-progress | completed
-      progress: typeof task.progress === "number" ? task.progress : 0, // 0-100
+      status: status, // pending | in-progress | completed
+      progress: typeof task.progress === "number" ? task.progress : (isComplete ? 100 : 0),
       createdAt: nowISO(),
-      completedAt: null
+      completedAt: isComplete ? (task.completedAt || nowISO()) : null
     };
     tasks.push(newTask);
     saveTasks(userId, tasks);
@@ -229,7 +231,27 @@ const CadenceDB = (() => {
     const tasks = getTasks(userId);
     const idx = tasks.findIndex(t => t.id === taskId);
     if (idx === -1) return null;
-    tasks[idx] = { ...tasks[idx], ...updates, id: tasks[idx].id };
+    
+    const oldTask = tasks[idx];
+    const newStatus = updates.status !== undefined ? updates.status : oldTask.status;
+    let completedAt = oldTask.completedAt;
+    
+    if (newStatus === "completed" && oldTask.status !== "completed") {
+      completedAt = updates.completedAt || nowISO();
+    } else if (newStatus !== "completed" && oldTask.status === "completed") {
+      completedAt = null;
+    } else if (updates.completedAt !== undefined) {
+      completedAt = updates.completedAt;
+    }
+
+    let progress = updates.progress;
+    if (progress === undefined) {
+      if (newStatus === "completed") progress = 100;
+      else if (newStatus === "pending" && oldTask.status === "completed") progress = 0;
+      else progress = oldTask.progress;
+    }
+
+    tasks[idx] = { ...oldTask, ...updates, id: oldTask.id, status: newStatus, progress, completedAt };
     saveTasks(userId, tasks);
     return tasks[idx];
   }
@@ -246,7 +268,7 @@ const CadenceDB = (() => {
     if (idx === -1) return null;
     const isNowComplete = tasks[idx].status !== "completed";
     tasks[idx].status = isNowComplete ? "completed" : "pending";
-    tasks[idx].progress = isNowComplete ? 100 : tasks[idx].progress;
+    tasks[idx].progress = isNowComplete ? 100 : 0;
     tasks[idx].completedAt = isNowComplete ? nowISO() : null;
     saveTasks(userId, tasks);
     return tasks[idx];
@@ -255,8 +277,15 @@ const CadenceDB = (() => {
   /* ---------------- task queries ---------------- */
 
   function filterTasks(tasks, { status, priority, search } = {}) {
+    const today = todayKey();
     return tasks.filter(t => {
-      if (status && status !== "all" && t.status !== status) return false;
+      if (status && status !== "all") {
+        if (status === "overdue") {
+          if (!t.dueDate || t.dueDate >= today || t.status === "completed") return false;
+        } else if (t.status !== status) {
+          return false;
+        }
+      }
       if (priority && priority !== "all" && t.priority !== priority) return false;
       if (search) {
         const q = search.trim().toLowerCase();
@@ -328,7 +357,7 @@ const CadenceDB = (() => {
       { title: "Group project: App wireframes", subject: "Computer Science", priority: "medium", dueDate: inDays(3), status: "in-progress", progress: 50 },
       { title: "Quiz: Cell biology", subject: "Biology", priority: "high", dueDate: inDays(0), status: "pending", progress: 0 },
       { title: "Submit scholarship form", subject: "Personal", priority: "medium", dueDate: inDays(5), status: "pending", progress: 0 },
-      { title: "Statistics homework #6", subject: "Mathematics", priority: "low", dueDate: inDays(-1), status: "completed", progress: 100 }
+      { title: "Statistics homework #6", subject: "Mathematics", priority: "low", dueDate: inDays(-1), status: "completed", progress: 100, completedAt: nowISO() }
     ];
 
     demoTasks.forEach(t => addTask(userId, t));

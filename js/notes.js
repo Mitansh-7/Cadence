@@ -139,7 +139,7 @@
   /* ---------------- wiring ---------------- */
 
   function wireControls() {
-    const searchInput = $("noteSearchInput");
+    const searchInput = $("globalSearchInput") || $("noteSearchInput");
     if (searchInput) searchInput.addEventListener("input", () => { state.search = searchInput.value; renderGrid(); });
 
     const addBtn = $("addNoteBtn");
