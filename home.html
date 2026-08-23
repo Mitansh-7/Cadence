@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("cadence_theme");
+      if (t === "light") document.documentElement.setAttribute("data-theme", "light");
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadence — Every deadline, one clear view</title>
+  <meta name="description" content="Cadence is a task management system built for students. Track assignments, projects and deadlines in one calm, premium dashboard." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar" aria-label="Primary">
+      <a href="home.html" class="brand" aria-label="Cadence home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M2 14L7 4L10 11L13 6L18 14" stroke="#D8F34E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Cadence</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-ghost">Log in</a>
+          <a href="register.html" class="btn btn-primary">Get started</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Built for students juggling everything</p>
+          <h1 class="hero-title">Every deadline,<br />one clear view.</h1>
+          <p class="hero-sub">
+            Cadence turns your scattered assignments, projects and quizzes into a single calm
+            dashboard — so nothing slips through the cracks between classes.
+          </p>
+          <div class="hero-cta">
+            <a href="register.html" class="btn btn-primary btn-lg">
+              Get started free
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#how-it-works" class="btn btn-outline btn-lg">See how it works</a>
+          </div>
+          <p class="hero-note">No install needed. Free for every student, always.</p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="preview-card preview-hero">
+            <div class="preview-hero-head">
+              <span>Your Tasks</span>
+              <span class="preview-pill">Continue</span>
+            </div>
+            <div class="preview-hero-body">
+              <div class="preview-icon">📐</div>
+              <div>
+                <p class="preview-hero-title">Linear Algebra Problem Set</p>
+                <p class="preview-hero-sub">Due tomorrow · 4 of 6 done</p>
+              </div>
+            </div>
+            <div class="preview-hero-stats">
+              <span>7 subtasks</span>
+              <span>2 files</span>
+              <span>3h left</span>
+            </div>
+          </div>
+
+          <div class="preview-card preview-ring">
+            <p class="preview-ring-label">Task Progress</p>
+            <div class="ring-row">
+              <div class="ring" style="--val:80; --c:#ff8a4c;">80%</div>
+              <div class="ring-text">
+                <p>Essay draft</p>
+                <span>Due Fri</span>
+              </div>
+            </div>
+            <div class="ring-row">
+              <div class="ring" style="--val:34; --c:#8b7dff;">34%</div>
+              <div class="ring-text">
+                <p>Lab report</p>
+                <span>Due Mon</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-card preview-cal">
+            <div class="preview-cal-head">
+              <span>March</span>
+            </div>
+            <div class="preview-cal-grid">
+              <span class="muted">M</span><span class="muted">T</span><span class="muted">W</span><span class="muted">T</span><span class="muted">F</span><span class="muted">S</span><span class="muted">S</span>
+              <span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+              <span>6</span><span>7</span><span class="dot-today">8</span><span>9</span><span class="dot-task">10</span><span>11</span><span>12</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS STRIP ============ -->
+    <section class="stats-strip">
+      <div class="stats-inner">
+        <div class="stat">
+          <p class="stat-num">48,200+</p>
+          <p class="stat-label">Tasks organized this term</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num">96%</p>
+          <p class="stat-label">Deadlines met on time</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num">3.2 hrs</p>
+          <p class="stat-label">Average time saved weekly</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="features" id="features">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Everything in one place</p>
+        <h2>Built around how coursework actually works</h2>
+        <p class="section-sub">Six views that mirror the way assignments actually pile up — not another generic to-do list.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card feature-accent-lime">
+          <div class="feature-icon" data-lucide="list-checks"></div>
+          <h3>Task Progress</h3>
+          <p>Track every assignment from "not started" to "done," with visual progress rings that update as you check off subtasks.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" data-lucide="calendar-clock"></div>
+          <h3>Deadline Calendar</h3>
+          <p>A month view built for students — every due date, quiz and submission marked exactly where it falls.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" data-lucide="flame"></div>
+          <h3>High Priority Tasks</h3>
+          <p>Surface what actually needs your attention today, ranked by deadline and weight, not just the order you typed it in.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" data-lucide="bar-chart-3"></div>
+          <h3>Productivity Analytics</h3>
+          <p>See your completion trend week over week, and spot the days you tend to fall behind before it becomes a pattern.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" data-lucide="users"></div>
+          <h3>Shared Tasks</h3>
+          <p>Split group project work with classmates and see who owns what, without another spreadsheet.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" data-lucide="bell"></div>
+          <h3>Due Today</h3>
+          <p>A single, honest number each morning — exactly what's due today, so you always know where to start.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Three steps, every week</p>
+        <h2>From syllabus chaos to a clear week</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>Add your tasks</h3>
+          <p>Drop in assignments, readings and projects as they're assigned — set a subject, priority and due date in seconds.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>Let Cadence sort it</h3>
+          <p>Everything lands on your dashboard already organized by what's due today, this week, and what can wait.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>Track your momentum</h3>
+          <p>Check things off, watch your completion rate climb, and walk into finals week without a single surprise.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA BANNER ============ -->
+    <section class="cta-banner">
+      <div class="cta-banner-inner">
+        <h2>Ready to get ahead of your deadlines?</h2>
+        <p>Join Cadence and turn your semester into something you can actually see.</p>
+        <a href="register.html" class="btn btn-primary btn-lg">Create your free account</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="home.html" class="brand" aria-label="Cadence home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M2 14L7 4L10 11L13 6L18 14" stroke="#D8F34E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Cadence</span>
+        </a>
+        <p>A calmer way to manage coursework.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Company">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Legal">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <div class="social-links">
+          <a href="#" aria-label="Cadence on Twitter / X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 3h3l-7.5 8.6L22 21h-6.6l-5.2-6.4L4 21H1l8-9.2L2 3h6.8l4.7 5.8L18 3z" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="Cadence on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="Cadence on LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10v7M7.5 7.2v.1M11 17v-4.2c0-1.5 1-2.5 2.3-2.5S15.5 11.3 15.5 12.8V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="copyrightYear">2026</span> Cadence. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("cadence_theme");
+      if (t === "light") document.documentElement.setAttribute("data-theme", "light");
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — Cadence</title>
+  <meta name="description" content="Manage your Cadence account details and see your personal task stats." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+
+  <script>
+    if (!localStorage.getItem("cadence_session")) { window.location.href = "login.html"; }
+  </script>
+
+  <div class="dashboard-shell">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand" aria-label="Cadence home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M2 14L7 4L10 11L13 6L18 14" stroke="#D8F34E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Cadence</span>
+        </a>
+      </div>
+
+      <p class="sidebar-section-title">Main Tools</p>
+      <nav class="sidebar-nav" aria-label="Primary">
+        <a href="dashboard.html" class="sidebar-nav-link">
+          <i data-lucide="home" class="nav-icon"></i> Home
+        </a>
+        <a href="analytics.html" class="sidebar-nav-link">
+          <i data-lucide="bar-chart-3" class="nav-icon"></i> Analytics
+        </a>
+        <a href="my-tasks.html" class="sidebar-nav-link">
+          <i data-lucide="list-checks" class="nav-icon"></i> My Tasks
+        </a>
+        <a href="schedule.html" class="sidebar-nav-link">
+          <i data-lucide="calendar-days" class="nav-icon"></i> Schedule
+        </a>
+        <a href="notes.html" class="sidebar-nav-link">
+          <i data-lucide="notebook-pen" class="nav-icon"></i> Notes
+        </a>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <nav class="sidebar-secondary" aria-label="Communication">
+        <a href="#" class="sidebar-nav-link">
+          <i data-lucide="message-circle" class="nav-icon"></i> Chat
+          <span class="nav-badge">5</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+          <i data-lucide="users" class="nav-icon"></i> Meetings
+          <span class="nav-badge">3</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-promo">
+        <div class="sidebar-promo-icon">
+          <i data-lucide="life-buoy"></i>
+        </div>
+        <h4>Support</h4>
+        <p>Stuck on something? Our team can help you get back on track.</p>
+        <a href="contact.html" class="sidebar-promo-btn">Go to Support</a>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="dashboard-main">
+
+      <div class="dashboard-topbar">
+        <p class="topbar-greeting">Account settings</p>
+        <div class="topbar-search">
+          <svg class="topbar-search-icon" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M18 18l-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="search" placeholder="What do you want to find?" autocomplete="off" disabled />
+        </div>
+        <div class="topbar-actions">
+          <button class="topbar-icon-btn" id="sidebarToggle" aria-label="Toggle menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <button class="topbar-icon-btn" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+          </button>
+          <a href="profile.html" class="topbar-avatar is-active" aria-label="Your profile">
+            <span class="topbar-avatar-fallback" id="topbarAvatarFallback">ST</span>
+          </a>
+          <button class="topbar-icon-btn" data-logout aria-label="Log out">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </div>
+
+      <h1 class="dashboard-title">Profile</h1>
+
+      <div class="profile-grid">
+
+        <!-- Profile details -->
+        <div class="widget">
+          <div class="widget-head">
+            <h3>Personal details</h3>
+          </div>
+
+          <div class="profile-avatar-row">
+            <div class="profile-avatar" id="profileAvatarWrap">
+              <span id="profileAvatarFallback">ST</span>
+              <img id="profileAvatarImg" src="" alt="" hidden />
+              <button type="button" class="profile-avatar-upload-btn" id="profileAvatarUploadBtn" aria-label="Change profile photo">
+                <i data-lucide="camera" width="13" height="13"></i>
+              </button>
+              <input type="file" id="profileAvatarInput" accept="image/*" hidden />
+            </div>
+            <div>
+              <p class="profile-meta-name" id="profileDisplayName">Student</p>
+              <p class="profile-meta-since" id="profileMemberSince">Member since —</p>
+            </div>
+          </div>
+
+          <div id="profileBanner" class="auth-banner" hidden></div>
+
+          <form id="profileForm" novalidate>
+            <div class="modal-field">
+              <label for="profileName">Full name</label>
+              <input type="text" id="profileName" class="auth-input" required />
+              <span id="profileNameError" class="auth-field-error"></span>
+            </div>
+            <div class="modal-field">
+              <label for="profileEmail">Email</label>
+              <input type="email" id="profileEmail" class="auth-input" required />
+              <span id="profileEmailError" class="auth-field-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </form>
+
+          <div class="profile-footer-actions">
+            <span style="font-size:12.5px;color:var(--text-muted);">Signed in on this device</span>
+            <button type="button" class="profile-logout-link" data-logout>
+              <i data-lucide="log-out" width="14" height="14"></i> Log out
+            </button>
+          </div>
+        </div>
+
+        <!-- Change password -->
+        <div class="widget">
+          <div class="widget-head">
+            <h3>Change password</h3>
+          </div>
+
+          <div id="passwordBanner" class="auth-banner" hidden></div>
+
+          <form id="passwordForm" novalidate>
+            <div class="modal-field">
+              <label for="currentPassword">Current password</label>
+              <div class="auth-input-wrap">
+                <input type="password" id="currentPassword" class="auth-input has-icon-right" autocomplete="current-password" required />
+                <button type="button" id="currentPasswordToggle" class="auth-input-icon-btn" aria-label="Show password"></button>
+              </div>
+              <span id="currentPasswordError" class="auth-field-error"></span>
+            </div>
+
+            <div class="modal-field">
+              <label for="newPassword">New password</label>
+              <div class="auth-input-wrap">
+                <input type="password" id="newPassword" class="auth-input has-icon-right" placeholder="At least 8 characters" autocomplete="new-password" required />
+                <button type="button" id="newPasswordToggle" class="auth-input-icon-btn" aria-label="Show password"></button>
+              </div>
+              <div id="newPasswordStrengthBars" class="auth-strength">
+                <span class="auth-strength-bar"></span>
+                <span class="auth-strength-bar"></span>
+                <span class="auth-strength-bar"></span>
+              </div>
+              <span id="newPasswordStrengthLabel" class="auth-strength-label"></span>
+              <span id="newPasswordError" class="auth-field-error"></span>
+            </div>
+
+            <div class="modal-field">
+              <label for="confirmNewPassword">Confirm new password</label>
+              <div class="auth-input-wrap">
+                <input type="password" id="confirmNewPassword" class="auth-input has-icon-right" autocomplete="new-password" required />
+                <button type="button" id="confirmNewPasswordToggle" class="auth-input-icon-btn" aria-label="Show password"></button>
+              </div>
+              <span id="confirmNewPasswordError" class="auth-field-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update password</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Personal task stats -->
+      <p class="widget-subheading" style="margin-top:28px;">Your stats</p>
+      <div class="stats-grid">
+        <div class="widget" style="text-align:center;">
+          <div class="widget-chip-icon" style="margin:0 auto 10px;"><i data-lucide="list-checks"></i></div>
+          <p class="widget-chip-value" id="profileStatTotal">0</p>
+          <p class="widget-chip-label">Total tasks</p>
+        </div>
+        <div class="widget" style="text-align:center;">
+          <div class="widget-chip-icon" style="margin:0 auto 10px;"><i data-lucide="check-circle-2"></i></div>
+          <p class="widget-chip-value" id="profileStatCompleted">0</p>
+          <p class="widget-chip-label">Completed</p>
+        </div>
+        <div class="widget" style="text-align:center;">
+          <div class="widget-chip-icon" style="margin:0 auto 10px;"><i data-lucide="hourglass"></i></div>
+          <p class="widget-chip-value" id="profileStatPending">0</p>
+          <p class="widget-chip-label">Pending</p>
+        </div>
+        <div class="widget" style="text-align:center;">
+          <div class="widget-chip-icon" style="margin:0 auto 10px;"><i data-lucide="alarm-clock"></i></div>
+          <p class="widget-chip-value" id="profileStatDueToday">0</p>
+          <p class="widget-chip-label">Due today</p>
+        </div>
+        <div class="widget" style="text-align:center;">
+          <div class="widget-chip-icon" style="margin:0 auto 10px;"><i data-lucide="trending-up"></i></div>
+          <p class="widget-chip-value" id="profileStatCompletion">0%</p>
+          <p class="widget-chip-label">Completion rate</p>
+        </div>
+      </div>
+
+      <footer class="dashboard-footer">
+        <p>&copy; <span id="copyrightYear">2026</span> Cadence. All rights reserved.</p>
+        <nav class="dashboard-footer-links" aria-label="Footer">
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        </nav>
+        <div class="dashboard-footer-social">
+          <a href="#" aria-label="Cadence on Twitter / X">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M18 3h3l-7.5 8.6L22 21h-6.6l-5.2-6.4L4 21H1l8-9.2L2 3h6.8l4.7 5.8L18 3z" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="Cadence on Instagram">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/></svg>
+          </a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
