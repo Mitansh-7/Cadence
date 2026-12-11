@@ -1,0 +1,23 @@
+#root {
+  display: contents;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+button.cal-day {
+  border: 0;
+  background: transparent;
+}
+
+button.cal-day.is-today {
+  background: var(--orange);
+}
+
+button.ring[data-clickable] {
+  border: 0;
+}

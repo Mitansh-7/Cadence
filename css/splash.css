@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1a1b1f;
+  --surface: #1e1f24;
+  --border: rgba(255, 255, 255, 0.07);
+  --lime: #d8f34e;
+  --purple: #7c6ffa;
+  --text-primary: #f4f4f6;
+  --text-secondary: #a6a6b0;
+  --text-muted: #6f6f78;
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ambient glows, same treatment as the auth pages */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(10px);
+}
+
+body::before {
+  top: -15%;
+  right: -15%;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(216, 243, 78, 0.14) 0%, rgba(216, 243, 78, 0) 70%);
+}
+
+body::after {
+  bottom: -20%;
+  left: -15%;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(124, 111, 250, 0.16) 0%, rgba(124, 111, 250, 0) 70%);
+}
+
+@media (min-width: 480px) {
+  body::before {
+    width: 480px;
+    height: 480px;
+    right: -10%;
+  }
+
+  body::after {
+    width: 420px;
+    height: 420px;
+    left: -12%;
+  }
+}
+
+.loader {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 0 20px;
+}
+
+/* logo mark — mobile-first base size */
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.5);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+.brand-mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.5);
+  }
+
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 20px 40px -16px rgba(216, 243, 78, 0.25);
+  }
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+/* progress bar — mobile-first base width */
+.bar-track {
+  width: min(260px, 80vw);
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--lime), var(--purple), transparent);
+  animation: slide 1.4s ease-in-out infinite;
+}
+
+@keyframes slide {
+  0% {
+    left: -40%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+.status-text {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.status-text .dots span {
+  opacity: 0;
+  animation: dotFade 1.4s infinite;
+}
+
+.status-text .dots span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.status-text .dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.status-text .dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dotFade {
+
+  0%,
+  20% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---- scale up from small tablets and up ---- */
+@media (min-width: 480px) {
+  .loader {
+    gap: 28px;
+    padding: 0 24px;
+  }
+
+  .brand-mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+
+  .brand-mark svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+  }
+
+  .bar-track {
+    width: min(320px, 70vw);
+    height: 6px;
+  }
+
+  .status-text {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .brand-mark,
+  .bar-fill,
+  .status-text .dots span {
+    animation: none !important;
+  }
+
+  .bar-fill {
+    width: 60%;
+    left: 0;
+  }
+}

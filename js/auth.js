@@ -1,15 +1,16 @@
+import { CadenceDB } from "./storage.js";
+
 /* =========================================================
    CADENCE — AUTH LOGIC (js/auth.js)
    Handles: Register, Login, Forgot Password, CAPTCHA,
    show/hide password, client-side validation, and logout.
-   Depends on js/storage.js (window.CadenceDB) being loaded first.
 
-   This file self-initializes: it looks for known form IDs on
+   The initializer looks for known form IDs on
    whichever page it's loaded into (#loginForm, #registerForm,
    #forgotStep1 / #forgotStep2) and wires up only what's present.
    ========================================================= */
 
-const CadenceAuth = (() => {
+export const CadenceAuth = (() => {
 
   /* ---------------- shared helpers ---------------- */
 
@@ -357,32 +358,17 @@ const CadenceAuth = (() => {
     }
   }
 
-  function initLogoutButtons() {
-    document.querySelectorAll("[data-logout]").forEach(btn => {
-      btn.addEventListener("click", e => {
-        e.preventDefault();
-        logout();
-      });
-    });
-  }
-
-  function init() {
+  function initAuth() {
     initLoginPage();
     initRegisterPage();
     initForgotPasswordPage();
-    initLogoutButtons();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
 
-  return {
+  return { initAuth,
     logout, isValidEmail, isValidPassword, passwordStrength, setFlash,
     setupPasswordToggle, setupStrengthMeter, setupCaptcha
   };
 })();
 
-window.CadenceAuth = CadenceAuth;
+export const { initAuth } = CadenceAuth;

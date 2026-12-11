@@ -37,7 +37,6 @@ input, textarea, select { font: inherit; }
   /* Accents (taken straight from the reference dashboard) */
   --lime:           #d8f34e;
   --lime-deep:      #c3dd3f;
-  --lime-grad-end:  #c9e85a;
   --lime-ink:       #1c2205;
   --orange:         #ff7a45;
   --orange-deep:    #ff6a2e;
@@ -68,7 +67,6 @@ input, textarea, select { font: inherit; }
   --page-max: 1280px;
   --gap: 16px;
   --page-pad-x: 20px;
-  --header-bg: rgba(26, 27, 31, 0.85);
 }
 
 @media (min-width: 640px) {
@@ -77,37 +75,6 @@ input, textarea, select { font: inherit; }
     --gap: 24px;
     --page-pad-x: 32px;
   }
-}
-
-/* =========================================================
-   LIGHT THEME
-   Toggled via [data-theme="light"] on <html>, set by
-   js/main.js and persisted to localStorage ("cadence_theme").
-   Every color in the app is a var() reference to these tokens,
-   so overriding them here is sufficient to re-theme the whole
-   site — no component-level rules need to change.
-   ========================================================= */
-:root[data-theme="light"] {
-  --bg:             #f6f6f8;
-  --bg-canvas:      #f0f0f3;
-  --surface:        #ffffff;
-  --surface-alt:    #f1f1f4;
-  --surface-raised: #ffffff;
-  --border:         rgba(20, 20, 25, 0.08);
-  --border-strong:  rgba(20, 20, 25, 0.14);
-
-  --lime:           #6f8f1f;
-  --lime-deep:      #5f7c19;
-  --lime-grad-end:  #8fae35;
-  --lime-ink:       #ffffff;
-
-  --text-primary:   #16171b;
-  --text-secondary: #55565f;
-  --text-muted:     #85858f;
-
-  --shadow-card: 0 16px 32px -18px rgba(20, 20, 25, 0.14);
-  --shadow-lift: 0 24px 48px -20px rgba(20, 20, 25, 0.20);
-  --header-bg: rgba(246, 246, 248, 0.85);
 }
 
 body {
@@ -209,7 +176,7 @@ h1, h2, h3, h4 {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--header-bg);
+  background: rgba(26, 27, 31, 0.85);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -396,7 +363,7 @@ h1, h2, h3, h4 {
 
 .preview-hero {
   grid-column: 1 / -1;
-  background: linear-gradient(160deg, var(--lime) 0%, var(--lime-grad-end) 100%);
+  background: linear-gradient(160deg, var(--lime) 0%, #c9e85a 100%);
   color: var(--lime-ink);
   border: none;
 }
@@ -935,28 +902,6 @@ h1, h2, h3, h4 {
   .about-story p { font-size: 15px; }
 }
 .about-story p:last-child { margin-bottom: 0; }
-
-/* =========================================================
-   THEME TOGGLE
-   Injected by js/main.js into the navbar (public pages) or
-   topbar (app pages) — one class works in both contexts since
-   style.css loads everywhere.
-   ========================================================= */
-.theme-toggle-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  transition: color 0.15s ease, border-color 0.15s ease, transform 0.2s ease;
-}
-.theme-toggle-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
-.theme-toggle-btn:active { transform: scale(0.92); }
-.theme-toggle-btn svg { width: 17px; height: 17px; }
 
 /* =========================================================
    TOAST (flash messages after redirects — logout, password
