@@ -1,13 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <script>
-    (function () {
-      var t = localStorage.getItem("cadence_theme");
-      if (t === "light") document.documentElement.setAttribute("data-theme", "light");
-    })();
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Log in — Cadence</title>
   <meta name="description" content="Log in to Cadence to manage your assignments, projects and deadlines." />
@@ -20,127 +14,8 @@
   <link rel="stylesheet" href="css/auth.css" />
 </head>
 <body class="auth-body">
-
-  <div class="auth-shell">
-
-    <!-- ============ LEFT — illustration panel ============ -->
-    <aside class="auth-panel">
-      <div class="auth-panel-top">
-        <a href="home.html" class="auth-back-link">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Back to home
-        </a>
-        <a href="home.html" class="brand" aria-label="Cadence home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M2 14L7 4L10 11L13 6L18 14" stroke="#D8F34E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <span class="brand-name">Cadence</span>
-        </a>
-      </div>
-
-      <div class="auth-panel-copy">
-        <h2>Every deadline,<br />one clear view.</h2>
-        <p>Log back in to see exactly what's due today, what's slipping, and what you can leave for later.</p>
-      </div>
-
-      <div class="auth-mock" aria-hidden="true">
-        <div class="auth-mock-row">
-          <div class="auth-mock-card auth-mock-hero">
-            <p class="mock-label">Due Today</p>
-            <div class="auth-mock-bar b1"><span></span></div>
-            <div class="auth-mock-bar b2"><span></span></div>
-          </div>
-          <div class="auth-mock-card auth-mock-ring">
-            <div class="ring" style="--val:72; --c:#7c6ffa;">72%</div>
-          </div>
-        </div>
-        <div class="auth-mock-card">
-          <div class="auth-mock-list">
-            <div class="auth-mock-list-item"><span class="auth-mock-dot lime"></span>Essay draft — due Friday</div>
-            <div class="auth-mock-list-item"><span class="auth-mock-dot orange"></span>Lab report — due Monday</div>
-            <div class="auth-mock-list-item"><span class="auth-mock-dot purple"></span>Group wireframes — due Wed</div>
-          </div>
-        </div>
-      </div>
-
-      <p class="auth-panel-quote"><strong>"I finally stopped missing submission windows."</strong> — a Cadence student</p>
-    </aside>
-
-    <!-- ============ RIGHT — auth form ============ -->
-    <section class="auth-form-side">
-      <div class="auth-card">
-        <div class="auth-card-head">
-          <h1>Welcome back</h1>
-          <p>New to Cadence? <a href="register.html">Create an account</a></p>
-        </div>
-
-        <div id="loginBanner" class="auth-banner" hidden></div>
-
-        <form id="loginForm" novalidate>
-          <div class="auth-field">
-            <label for="loginEmail">Email</label>
-            <input type="email" id="loginEmail" class="auth-input" placeholder="you@school.edu" autocomplete="email" required />
-            <span id="loginEmailError" class="auth-field-error"></span>
-          </div>
-
-          <div class="auth-field">
-            <label for="loginPassword">Password</label>
-            <div class="auth-input-wrap">
-              <input type="password" id="loginPassword" class="auth-input has-icon-right" placeholder="Enter your password" autocomplete="current-password" required />
-              <button type="button" id="loginPasswordToggle" class="auth-input-icon-btn" aria-label="Show password"></button>
-            </div>
-            <span id="loginPasswordError" class="auth-field-error"></span>
-          </div>
-
-          <div class="auth-row-between">
-            <label class="auth-checkbox">
-              <input type="checkbox" id="loginRemember" />
-              Remember me
-            </label>
-            <a href="forgot-password.html" class="auth-link">Forgot password?</a>
-          </div>
-
-          <div class="auth-captcha">
-            <div class="auth-captcha-row">
-              <div id="loginCaptchaCode" class="auth-captcha-code"></div>
-              <button type="button" id="loginCaptchaRefresh" class="auth-captcha-refresh" aria-label="Get a new code">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 8a5.5 5.5 0 11-1.6-3.9M13.5 2.5v3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
-            <input type="text" id="loginCaptchaInput" class="auth-input" placeholder="Enter the code above" autocomplete="off" required />
-            <span id="loginCaptchaError" class="auth-field-error"></span>
-          </div>
-
-          <button type="submit" class="btn btn-primary auth-submit">Log in</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- ============ COMPACT FOOTER ============ -->
-    <footer class="auth-footer">
-      <p>&copy; <span id="copyrightYear">2026</span> Cadence. All rights reserved.</p>
-      <nav class="auth-footer-links" aria-label="Footer">
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact Us</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
-      </nav>
-      <div class="auth-footer-social">
-        <a href="#" aria-label="Cadence on Twitter / X">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M18 3h3l-7.5 8.6L22 21h-6.6l-5.2-6.4L4 21H1l8-9.2L2 3h6.8l4.7 5.8L18 3z" fill="currentColor"/></svg>
-        </a>
-        <a href="#" aria-label="Cadence on Instagram">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/></svg>
-        </a>
-      </div>
-    </footer>
-
-  </div>
-
-  <script src="js/storage.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/main.js"></script>
+  <div id="root"></div>
+  <noscript>Cadence requires JavaScript to run.</noscript>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

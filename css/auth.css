@@ -104,7 +104,7 @@
 }
 
 .auth-mock-hero {
-  background: linear-gradient(160deg, var(--lime) 0%, var(--lime-grad-end) 100%);
+  background: linear-gradient(160deg, var(--lime) 0%, #c9e85a 100%);
   color: var(--lime-ink);
   border: none;
 }
