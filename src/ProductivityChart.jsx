@@ -11,8 +11,9 @@ function buildDailySeries(tasks) {
     const key = CadenceDB.todayKey(d)
     labels.push(d.toLocaleDateString("en-US", { weekday: "short" }))
     data.push(
-      tasks.filter((t) => t.completedAt && t.completedAt.slice(0, 10) === key)
-        .length,
+      tasks.filter(
+        (task) => task.completedAt && CadenceDB.todayKey(new Date(task.completedAt)) === key,
+      ).length,
     )
   }
   return { labels, data }
@@ -26,12 +27,14 @@ function buildWeeklySeries(tasks) {
     end.setDate(end.getDate() - w * 7)
     const start = new Date(end)
     start.setDate(start.getDate() - 6)
+    const startKey = CadenceDB.todayKey(start)
+    const endKey = CadenceDB.todayKey(end)
     labels.push(`Wk ${8 - w}`)
     data.push(
       tasks.filter((t) => {
         if (!t.completedAt) return false
-        const d = new Date(t.completedAt)
-        return d >= start && d <= end
+        const key = CadenceDB.todayKey(new Date(t.completedAt))
+        return key >= startKey && key <= endKey
       }).length,
     )
   }

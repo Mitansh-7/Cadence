@@ -197,36 +197,6 @@ export default function Login() {
             <a href="privacy-policy.html">Privacy Policy</a>
             <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
           </nav>
-          <div className="auth-footer-social">
-            <a href="#" aria-label="Cadence on Twitter / X">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M18 3h3l-7.5 8.6L22 21h-6.6l-5.2-6.4L4 21H1l8-9.2L2 3h6.8l4.7 5.8L18 3z"
-                  fill="currentColor"
-                />
-              </svg>
-            </a>
-            <a href="#" aria-label="Cadence on Instagram">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                <rect
-                  x="3"
-                  y="3"
-                  width="18"
-                  height="18"
-                  rx="5"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                />
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="4"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                />
-              </svg>
-            </a>
-          </div>
         </footer>
       </div>
     </>

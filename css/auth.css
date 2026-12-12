@@ -497,21 +497,5 @@
   transition: color 0.15s ease;
 }
 .auth-footer-links a:hover { color: var(--text-primary); }
-.auth-footer-social {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.auth-footer-social a {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  display: grid;
-  place-items: center;
-  color: var(--text-secondary);
-}
-.auth-footer-social a:hover { color: var(--lime); }
 
 

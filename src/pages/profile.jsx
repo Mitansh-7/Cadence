@@ -5,6 +5,7 @@ import {
 } from "../DashboardLayout"
 import { LogoutButton } from "../Session"
 import { initProfile } from "../../js/profile.js"
+import { DeadlineNotifications } from "../DeadlineNotifications"
 import { Icon } from "../Icon"
 
 export const initialize = [initProfile]
@@ -40,9 +41,7 @@ export default function Profile() {
           </div>
           <div className="topbar-actions">
             <SidebarToggle />
-            <button className="topbar-icon-btn" aria-label="Notifications">
-              <Icon name="bell" />
-            </button>
+            <DeadlineNotifications />
             <TopbarAvatar />
             <LogoutButton className="topbar-icon-btn" aria-label="Log out">
               <Icon name="log-out" />

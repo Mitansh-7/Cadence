@@ -1,4 +1,5 @@
 import { SidebarToggle, TopbarAvatar } from "./DashboardLayout"
+import { DeadlineNotifications } from "./DeadlineNotifications"
 import { Icon } from "./Icon"
 import { LogoutButton } from "./Session"
 
@@ -39,13 +40,7 @@ export function Topbar({
       </div>
       <div className="topbar-actions">
         <SidebarToggle />
-        <button
-          type="button"
-          className="topbar-icon-btn"
-          aria-label="Notifications"
-        >
-          <Icon name="bell" />
-        </button>
+        <DeadlineNotifications />
         <TopbarAvatar />
         <LogoutButton className="topbar-icon-btn" aria-label="Log out">
           <Icon name="log-out" />

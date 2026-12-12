@@ -127,32 +127,6 @@
   color: var(--text-muted);
 }
 
-.sidebar-divider {
-  height: 1px;
-  background: var(--border);
-  margin: 4px 4px 20px;
-}
-
-.sidebar-secondary {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.nav-badge {
-  margin-left: auto;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: var(--r-pill);
-  background: var(--orange);
-  color: #2a0d02;
-  font-size: 11px;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-}
-
 .sidebar-spacer {
   flex: 1;
 }
@@ -371,6 +345,23 @@
   border-radius: 50%;
   overflow: hidden;
   border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.deadline-notifications li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.deadline-notifications strong {
+  overflow-wrap: anywhere;
+}
+
+.deadline-notifications span {
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
 
@@ -886,6 +877,10 @@
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   animation: pomoSlideIn 0.3s ease;
+}
+
+.pomo-custom-row[hidden] {
+  display: none;
 }
 
 @keyframes pomoSlideIn {
@@ -1711,26 +1706,6 @@ textarea.auth-input {
 
 .dashboard-footer-links a:hover {
   color: var(--text-primary);
-}
-
-.dashboard-footer-social {
-  display: flex;
-  gap: 8px;
-}
-
-.dashboard-footer-social a {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  display: grid;
-  place-items: center;
-  color: var(--text-secondary);
-}
-
-.dashboard-footer-social a:hover {
-  color: var(--lime);
 }
 
 /* =========================================================

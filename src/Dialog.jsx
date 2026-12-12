@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 import { Icon } from "./Icon"
 
-export function Dialog({ id, title, onClose, children }) {
+export function Dialog({ id, title, onClose, autoFocusClose = false, children }) {
   useEffect(() => {
     function closeOnEscape(event) {
       if (event.key === "Escape") onClose()
@@ -36,6 +36,7 @@ export function Dialog({ id, title, onClose, children }) {
             id={id + "Close"}
             onClick={onClose}
             aria-label="Close"
+            autoFocus={autoFocusClose}
           >
             <Icon name="x" />
           </button>

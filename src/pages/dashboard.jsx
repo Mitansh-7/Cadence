@@ -1,6 +1,7 @@
 import { useRef, useState } from "react"
 import { CadenceDB } from "../../js/storage.js"
 import { DeadlineCalendar } from "../DeadlineCalendar"
+import { DeadlineNotifications } from "../DeadlineNotifications"
 import { PriorityTasks, TaskProgress } from "../DashboardTaskLists"
 import { ProductivityChart } from "../ProductivityChart"
 import { TaskEditor } from "../TaskEditor"
@@ -95,13 +96,10 @@ export default function Dashboard() {
 
           <div className="topbar-actions">
             <SidebarToggle />
-            <button className="topbar-icon-btn" aria-label="Settings">
+            <a href="profile.html" className="topbar-icon-btn" aria-label="Settings">
               <Icon name="settings" />
-            </button>
-            <button className="topbar-icon-btn" aria-label="Notifications">
-              <Icon name="bell" />
-              <span className="dot"></span>
-            </button>
+            </a>
+            <DeadlineNotifications tasks={tasks} />
             <TopbarAvatar />
             <LogoutButton className="topbar-icon-btn" aria-label="Log out">
               <Icon name="log-out" />
